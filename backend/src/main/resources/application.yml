@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: keycloak
+app:
+  jwt:
+    secret: "yourCustomSuperSecretSecureSigningKeyThatIsAtLeast32BytesLong123!"
+    expiration: "1d"
+    # expiration: "12h"
+    # expiration: "45m"
+    # expiration: "1d 6h 30m"
+
+  logging:
+    enable-body: true
+    max-body-size: 1024
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # include: health,info,metrics,env,configprops
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      
+logging:
+#   pattern:
+#     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+#     file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+  # level:  
+  #   root: INFO

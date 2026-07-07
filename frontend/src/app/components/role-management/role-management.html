@@ -1,0 +1,149 @@
+<div class="view-roles-shell">
+  <!-- 💡 UX Win: Card dynamically gains an 'editing-mode' class to clearly signal active state changes -->
+  <div class="view-roles-card" [class.editing-mode]="isEditing">
+
+    <!-- Shell Header Action Bar -->
+    <div class="view-roles-header">
+      <div>
+        <p class="eyebrow" [class.editing-text]="isEditing">
+          {{ isEditing ? 'Modification Protocol' : 'Security Core' }}
+        </p>
+        <h1>{{ isEditing ? 'Edit Role Context' : 'Role Management' }}</h1>
+        <p class="subtitle">Configure domain authorities and assign fine-grained system privilege scopes.</p>
+      </div>
+      <button
+        *ngIf="isEditing"
+        (click)="resetForm()"
+        class="secondary-btn cancel-btn"
+      >
+        Discard Changes
+      </button>
+    </div>
+
+    <!-- Live Alerts Section -->
+    <div class="status-panel" *ngIf="errorMessage || successMessage">
+      <div *ngIf="errorMessage" class="error-message">
+        <span class="alert-icon">⚠️</span> {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message">
+        <span class="alert-icon">✓</span> {{ successMessage }}
+      </div>
+    </div>
+
+    <!-- Inline Form Entry Toolbar Block -->
+    <div class="inline-management-form">
+      <div class="form-input-container">
+        <div class="input-with-prefix">
+          <span class="input-prefix">ROLE_</span>
+          <input
+            type="text"
+            [(ngModel)]="roleNameInput"
+            placeholder="ENTER_IDENTIFIER (e.g. MODERATOR)"
+            class="custom-input-field"
+            (keyup.enter)="roleNameInput.trim() ? saveRole() : null"
+          />
+        </div>
+        <button
+          (click)="saveRole()"
+          class="primary-btn small"
+          [class.editing-btn]="isEditing"
+          [disabled]="!roleNameInput.trim() || isLoading"
+        >
+          {{ isEditing ? 'Apply Changes' : 'Provision Role' }}
+        </button>
+      </div>
+      <small class="hint-text">Alphanumeric inputs and underscores only. The system automatically enforces standard uppercase formatting.</small>
+
+      <!-- Interactive Permissions Checklist Grid -->
+      <div class="permissions-assignment-section" *ngIf="availablePermissions.length > 0">
+        <div class="permissions-section-header">
+          <div>
+            <h3>Assign Dynamic Access Permissions</h3>
+            <p class="section-hint">Select the execution authorities linked directly to this authorization profile:</p>
+          </div>
+          <!-- 💡 UX Win: Utility fast-toggles for quick selection management handling -->
+          <div class="bulk-action-links">
+            <button (click)="selectedPermissions.clear()" class="text-link-btn" [disabled]="selectedPermissions.size === 0">Clear All</button>
+          </div>
+        </div>
+
+        <div class="permissions-grid">
+          <label
+            *ngFor="let perm of availablePermissions"
+            class="permission-checkbox-card"
+            [class.active]="isPermissionSelected(perm)"
+          >
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                [checked]="isPermissionSelected(perm)"
+                (change)="togglePermission(perm)"
+              />
+              <span class="checkmark"></span>
+            </div>
+            <span class="custom-checkbox-label">{{ perm }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div *ngIf="availablePermissions.length === 0 && !isLoading" class="no-permissions-warning">
+        ⚠️ No system permissions detected. Create permission tokens in the system manager prior to provisioning roles.
+      </div>
+    </div>
+
+    <!-- Dynamic Roles Data Grid System -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>System Code Identifier</th>
+            <th>Assigned Operations Map</th>
+            <th class="actions-header">Actions Execution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let role of roles" [class.row-editing]="isEditing && oldRoleName === role.name">
+            <td>
+              <span class="role-badge" [class.admin-badge]="role.name === 'ROLE_ADMIN'">{{ role.name }}</span>
+            </td>
+            <td>
+              <!-- 💡 UX Win: Flexbox layout box with max height cap to prevent extreme structural page wrapping -->
+              <div class="inline-permissions-list">
+                <span *ngFor="let perm of role.permissions" class="mini-permission-tag">
+                  {{ perm.name || perm }}
+                </span>
+                <span *ngIf="!role.permissions || role.permissions.length === 0" class="no-perms-text">
+                  No functional keys linked
+                </span>
+              </div>
+            </td>
+            <td class="actions-cell">
+              <button (click)="startEdit(role)" class="secondary-btn-link edit" [disabled]="isLoading">
+                Edit
+              </button>
+              <button
+                *ngIf="role.name !== 'ROLE_ADMIN'"
+                (click)="deleteRole(role.name)"
+                class="secondary-btn-link delete"
+                [disabled]="isLoading"
+              >
+                Remove
+              </button>
+            </td>
+          </tr>
+
+          <!-- State Overlays -->
+          <tr *ngIf="isLoading">
+            <td colspan="3" class="loading-state">
+              <div class="spinner-inline"></div> Syncing target security state machines...
+            </td>
+          </tr>
+          <tr *ngIf="!isLoading && roles.length === 0">
+            <td colspan="3" class="empty-state">No role definitions found inside system pools.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

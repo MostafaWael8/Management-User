@@ -1,0 +1,15 @@
+<app-navbar></app-navbar>
+
+<main class="app-shell">
+  <ng-container *ngIf="showLanding(); else content">
+    <app-home></app-home>
+  </ng-container>
+
+  <ng-template #content>
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </ng-template>
+</main>
+
+<app-footer></app-footer>

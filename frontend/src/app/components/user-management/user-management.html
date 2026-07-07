@@ -1,0 +1,158 @@
+<div class="view-roles-shell">
+  <div class="view-roles-card">
+
+    <div class="view-roles-header">
+      <div>
+        <p class="eyebrow">Security Core</p>
+        <h1>User Management</h1>
+        <p class="subtitle">Configure identity access, account statuses, and domain authorities.</p>
+      </div>
+      <button
+        *ngIf="isEditing"
+        (click)="resetForm()"
+        type="button"
+        class="secondary-btn"
+      >
+        Exit Mode
+      </button>
+    </div>
+
+    <div class="status-panel" *ngIf="errorMessage || successMessage">
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+    </div>
+
+    <div class="inline-management-form">
+      <form (ngSubmit)="saveUser()" #userForm="ngForm" class="form-grid-container">
+        <div class="form-input-container multi-field">
+          <input
+            type="text"
+            [(ngModel)]="userInput.username"
+            name="username"
+            placeholder="Username"
+            class="custom-input-field"
+            [disabled]="isEditing"
+            required
+          />
+          <input
+            type="email"
+            [(ngModel)]="userInput.email"
+            name="email"
+            placeholder="Email address"
+            class="custom-input-field"
+            required
+          />
+          <input
+            *ngIf="!isEditing"
+            type="password"
+            [(ngModel)]="userInput.password"
+            name="password"
+            placeholder="Password"
+            class="custom-input-field"
+            required
+          />
+
+          <div class="roles-dropdown-container">
+            <span class="dropdown-group-title">Assign Authority (Optional)</span>
+
+            <div class="custom-dropdown">
+              <button
+                type="button"
+                class="dropdown-trigger"
+                (click)="toggleDropdownMenu($event)"
+                [class.active]="isDropdownOpen"
+              >
+                <span class="trigger-placeholder" *ngIf="!userInput.role">
+                  Choose account privilege...
+                </span>
+
+                <div class="trigger-badges" *ngIf="userInput.role">
+                  <span class="selected-badge">
+                    {{ userInput.role.name }}
+                    <span class="remove-badge-icon" (click)="removeRole($event)">×</span>
+                  </span>
+                </div>
+                <span class="dropdown-arrow-icon"></span>
+              </button>
+
+              <div class="dropdown-menu-pane" *ngIf="isDropdownOpen">
+                <div
+                  *ngFor="let role of availableRoles"
+                  class="dropdown-menu-item"
+                  [class.selected]="isRoleSelected(role)"
+                  (click)="selectRole(role)"
+                >
+                  <span class="item-checkbox-status">
+                    {{ isRoleSelected(role) ? '✓' : '' }}
+                  </span>
+                  <span class="item-text-label">{{ role.name }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="!userForm.form.valid"
+          >
+            {{ isEditing ? 'Apply Changes' : 'Create User' }}
+          </button>
+        </div>
+      </form>
+      <small class="hint-text">Usernames cannot be modified after registration. Clearing the authority removes assigned role permissions.</small>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>User Account Principal</th>
+            <th>Email Destination</th>
+            <th>Assigned Domain Role</th>
+            <th class="actions-header">Actions Execution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>
+              <span class="user-principal">{{ user.username }}</span>
+            </td>
+            <td>{{ user.email }}</td>
+            <td>
+              <div class="roles-badge-list">
+                <span *ngIf="user.role" class="role-badge">{{ user.role.name }}</span>
+                <span *ngIf="!user.role" class="empty-badge-text">None</span>
+              </div>
+            </td>
+            <td class="actions-cell">
+              <button (click)="startEdit(user)" type="button" class="secondary-btn-link edit">
+                Edit
+              </button>
+              <button
+                *ngIf="user.username !== currentUserPrincipal"
+                (click)="deleteUser(user.username)"
+                type="button"
+                class="secondary-btn-link delete"
+              >
+                Remove
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="isLoading">
+            <td colspan="4" class="loading-state">Syncing identity matrix contexts from remote provider...</td>
+          </tr>
+          <tr *ngIf="!isLoading && users.length === 0">
+            <td colspan="4" class="empty-state">No dynamic user identity records detected inside database.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Design System Layout Shell & Card Context
+   ========================================================================== */
+.view-roles-shell {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 4rem;
+  background: linear-gradient(135deg, #07111f 0%, #111c2f 45%, #18253d 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.view-roles-card {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  background: rgba(17, 28, 47, 0.92);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(2, 8, 23, 0.42);
+  border: 1px solid rgba(99, 124, 167, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Header Layout Action Elements
+   ========================================================================== */
+.view-roles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #4f46e5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #f8fafc;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: #9fb0c8;
+}
+
+/* ==========================================================================
+   Inline Input Utilities & Form Container
+   ========================================================================== */
+.inline-management-form {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(99, 124, 167, 0.15);
+}
+
+.form-grid-container {
+  width: 100%;
+}
+
+.multi-field {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.custom-input-field {
+  width: 100%;
+  height: 44px;
+  background: rgba(7, 17, 31, 0.6);
+  border: 1px solid rgba(99, 124, 167, 0.3);
+  border-radius: 12px;
+  padding: 0 1rem;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-input-field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+.custom-input-field:disabled {
+  background: rgba(7, 17, 31, 0.3);
+  color: #64748b;
+  border-color: rgba(99, 124, 167, 0.15);
+  cursor: not-allowed;
+}
+
+.hint-text {
+  display: block;
+  margin-top: 0.75rem;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Custom Dropdown Cyberpunk Modifiers
+   ========================================================================== */
+.roles-dropdown-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  position: relative;
+  text-align: left;
+}
+
+.dropdown-group-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9fb0c8;
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(7, 17, 31, 0.6);
+  border: 1px solid rgba(99, 124, 167, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.dropdown-trigger:hover {
+  border-color: rgba(99, 124, 167, 0.5);
+}
+
+.dropdown-trigger.active {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+.trigger-placeholder {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.dropdown-arrow-icon {
+  width: 0;
+  height: 0;
+  margin-left: 0.75rem;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #9fb0c8;
+  transform: rotate(0deg);
+  transform-origin: center calc(50% - 2px);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dropdown-trigger.active .dropdown-arrow-icon {
+  transform: rotate(180deg);
+  border-top-color: #4f46e5;
+}
+
+/* Selected Pill Tokens Inside Dropdown Input Area */
+.trigger-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.selected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(79, 70, 229, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(79, 70, 229, 0.4);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.remove-badge-icon {
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #f87171;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+
+.remove-badge-icon:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+/* Floating Dropdown Selection Pane overlay */
+.dropdown-menu-pane {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #111c2f;
+  border: 1px solid rgba(99, 124, 167, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(2, 8, 23, 0.6);
+  z-index: 100;
+  padding: 0.35rem 0;
+}
+
+.dropdown-menu-pane::-webkit-scrollbar {
+  width: 5px;
+}
+.dropdown-menu-pane::-webkit-scrollbar-thumb {
+  background: rgba(99, 124, 167, 0.3);
+  border-radius: 10px;
+}
+
+.dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.dropdown-menu-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+}
+
+.dropdown-menu-item.selected {
+  background: rgba(79, 70, 229, 0.15);
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.item-checkbox-status {
+  width: 16px;
+  font-weight: bold;
+  color: #a5b4fc;
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Controls Schema (Buttons)
+   ========================================================================== */
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+}
+
+.primary-btn {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-btn:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Status Alert Modifiers
+   ========================================================================== */
+.status-panel {
+  margin-bottom: 1.5rem;
+}
+
+.error-message {
+  color: #fca5a5;
+  background: rgba(185, 28, 28, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.success-message {
+  color: #86efac;
+  background: rgba(22, 101, 52, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.loading-state,
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Table Presentation Grid Layout Context
+   ========================================================================== */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(99, 124, 167, 0.15);
+  text-align: left;
+}
+
+th {
+  color: #cfe0ff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: rgba(7, 17, 31, 0.2);
+}
+
+td {
+  color: #e2e8f0;
+}
+
+.user-principal {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.roles-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.role-badge {
+  background: rgba(79, 70, 229, 0.12);
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  color: #a5b4fc;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.empty-badge-text {
+  color: #64748b;
+  font-style: italic;
+}
+
+.actions-header, .actions-cell {
+  text-align: right !important;
+}
+
+.secondary-btn-link {
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  margin-left: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s;
+}
+
+.secondary-btn-link.edit {
+  color: #fbbf24;
+}
+
+.secondary-btn-link.edit:hover {
+  color: #f59e0b;
+}
+
+.secondary-btn-link.delete {
+  color: #f87171;
+}
+
+.secondary-btn-link.delete:hover {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   Responsive View Breakpoint Conversions
+   ========================================================================== */
+@media (max-width: 720px) {
+  .view-roles-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .multi-field {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}

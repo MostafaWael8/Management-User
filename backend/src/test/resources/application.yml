@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: keycloak
+app:
+  jwt:
+    secret: "yourCustomSuperSecretSecureSigningKeyThatIsAtLeast32BytesLong123!"
+    expiration: "1d"
+    # expiration: "12h"
+    # expiration: "45m"
+    # expiration: "1d 6h 30m"

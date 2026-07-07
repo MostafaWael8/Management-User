@@ -1,0 +1,243 @@
+.view-permissions-shell {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 4rem;
+  background: linear-gradient(135deg, #07111f 0%, #111c2f 45%, #18253d 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.view-permissions-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: rgba(17, 28, 47, 0.92);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(2, 8, 23, 0.42);
+  border: 1px solid rgba(99, 124, 167, 0.25);
+}
+
+.view-permissions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #4f46e5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #f8fafc;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: #9fb0c8;
+}
+
+/* --- Inline Input Utilities --- */
+.inline-management-form {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(99, 124, 167, 0.15);
+}
+
+.form-input-container {
+  display: flex;
+  gap: 1rem;
+  max-width: 600px;
+}
+
+.custom-input-field {
+  flex: 1;
+  background: rgba(7, 17, 31, 0.6);
+  border: 1px solid rgba(99, 124, 167, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.custom-input-field:focus {
+  border-color: #4f46e5;
+}
+
+.hint-text {
+  display: block;
+  margin-top: 0.5rem;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+/* --- Controls Schema --- */
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+}
+
+.primary-btn {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.primary-btn.small {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* --- Status Banners --- */
+.status-panel {
+  margin-bottom: 1.5rem;
+}
+
+.error-message {
+  color: #fca5a5;
+  background: rgba(185, 28, 28, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.success-message {
+  color: #86efac;
+  background: rgba(22, 101, 52, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.loading-state,
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+}
+
+/* --- Table View System --- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 1rem 1rem;
+  border-bottom: 1px solid rgba(99, 124, 167, 0.15);
+  text-align: left;
+}
+
+th {
+  color: #cfe0ff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: rgba(7, 17, 31, 0.2);
+}
+
+td {
+  color: #e2e8f0;
+}
+
+.permission-badge {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #a7f3d0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.actions-header, .actions-cell {
+  text-align: right !important;
+}
+
+.secondary-btn-link {
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  margin-left: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s;
+}
+
+.secondary-btn-link:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.secondary-btn-link.edit {
+  color: #fbbf24;
+}
+
+.secondary-btn-link.edit:hover:not(:disabled) {
+  color: #f59e0b;
+}
+
+.secondary-btn-link.delete {
+  color: #f87171;
+}
+
+.secondary-btn-link.delete:hover:not(:disabled) {
+  color: #ef4444;
+}
+
+@media (max-width: 720px) {
+  .view-permissions-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-input-container {
+    flex-direction: column;
+    width: 100%;
+  }
+}

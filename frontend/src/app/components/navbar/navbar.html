@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-mark">S</span>
+    <span>SpringAuth</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a *ngIf="(isAuthenticated$ | async)" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a *ngIf="auth.isAdmin() || auth.isUser()" routerLink="/user-management" routerLinkActive="active">Users</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/role-management" routerLinkActive="active">Roles</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/permission-management" routerLinkActive="active">Permissions</a>
+  </div>
+
+  <div class="nav-actions">
+    <div class="nav-user-block" *ngIf="(isAuthenticated$ | async)">
+      <span class="nav-user">{{ auth.getCurrentUser() || 'Signed in' }}</span>
+    </div>
+    <a *ngIf="!(isAuthenticated$ | async)" class="nav-cta" routerLink="/login">Sign in</a>
+    <button *ngIf="(isAuthenticated$ | async)" type="button" class="nav-cta nav-cta--ghost" (click)="logout()">Logout</button>
+  </div>
+</nav>

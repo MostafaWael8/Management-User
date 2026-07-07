@@ -1,0 +1,83 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login-shell {
+  min-height: calc(100vh - 8rem);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem 3rem;
+  background: linear-gradient(135deg, #07111f 0%, #10233d 45%, #183a5d 100%);
+}
+
+.login-card {
+  width: min(460px, 100%);
+  background: rgba(17, 28, 47, 0.95);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(99, 124, 167, 0.28);
+}
+
+.login-card h1 {
+  margin: 0 0 0.5rem;
+  color: #f8fafc;
+  font-size: 1.8rem;
+}
+
+.login-card p {
+  margin: 0 0 1.25rem;
+  color: #9fb0c8;
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.login-form label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.login-form input {
+  border: 1px solid rgba(99, 124, 167, 0.28);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+}
+
+.login-form button {
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.24);
+}
+
+.login-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-error {
+  margin-top: 0.8rem;
+  color: #b91c1c;
+  font-weight: 600;
+}

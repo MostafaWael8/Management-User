@@ -1,0 +1,57 @@
+<section class="dashboard-shell">
+  <div class="dashboard-card">
+    <div class="dashboard-header">
+      <div class="hero-copy">
+        <p class="eyebrow">Keycloak admin</p>
+        <h1>Welcome back, {{ username }}</h1>
+        <p class="subtitle">Monitor your identity layer and manage users from one central workspace.</p>
+      </div>
+      <button type="button" class="secondary-btn" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="status-banner" *ngIf="error">{{ error }}</div>
+
+    <div class="profile-card">
+      <div class="profile-block">
+        <div class="profile-icon">{{ username.charAt(0).toUpperCase() }}</div>
+        <div>
+          <h3>Signed in as</h3>
+          <p>{{ username }}</p>
+        </div>
+      </div>
+      <div class="profile-block">
+        <h3>Assigned roles</h3>
+        <div class="role-list">
+          <span class="role-pill" *ngFor="let role of roles">{{ role }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-card--accent">
+        <span class="stat-label">Access token</span>
+        <strong>{{ tokenPreview }}</strong>
+        <p class="muted token-text" *ngIf="token">{{ token }}</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Admin access</span>
+        <strong>{{ adminAccess ? 'Enabled' : 'Restricted' }}</strong>
+        <p class="muted">{{ adminAccess ? 'You can manage users and roles.' : 'You have limited access.' }}</p>
+      </div>
+    </div>
+
+    <div class="roles-section">
+      <div class="section-heading">
+        <h3>Available roles</h3>
+        <span class="section-badge">{{ availableRoles.length }} available</span>
+      </div>
+      <div class="role-list" *ngIf="availableRoles.length > 0; else emptyRoles">
+        <span class="role-pill" *ngFor="let role of availableRoles">{{ role.name }}</span>
+      </div>
+      <ng-template #emptyRoles>
+        <p class="muted">No roles could be loaded from the backend.</p>
+      </ng-template>
+    </div>
+
+  </div>
+</section>

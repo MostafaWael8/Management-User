@@ -1,0 +1,43 @@
+<div class="view-permissions-shell">
+  <div class="view-permissions-card">
+
+    <header class="view-permissions-header">
+      <div>
+        <p class="eyebrow">Security Core</p>
+        <h1>Permission Registry</h1>
+        <p class="subtitle">Active fine-grained action tokens and backend execution endpoint guards.</p>
+      </div>
+    </header>
+
+    <div class="status-panel" *ngIf="errorMessage">
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>System Target Authority Token</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let permission of permissions">
+            <td>
+              <span class="permission-badge">{{ permission.name }}</span>
+            </td>
+          </tr>
+
+          <tr *ngIf="isLoading">
+            <td colspan="1" class="loading-state">Syncing operational authority matrices from security context...</td>
+          </tr>
+          <tr *ngIf="!isLoading && permissions.length === 0">
+            <td colspan="1" class="empty-state">No authority tokens detected inside permission registries.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
